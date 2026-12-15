@@ -101,6 +101,7 @@ header p{color:var(--sub);font-size:.9rem;margin-top:.25rem}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex-shrink:0;min-height:38px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--sub);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:background-color .35s ease,color .35s ease,transform .35s var(--soft)}
 .chip:active{transform:scale(.95)}
+@media (max-width:480px){.chips{gap:.4rem}.chip{flex:1 0 auto;padding:0 .7rem}}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .app{transition:opacity .45s ease,filter .45s ease}
 .app.dim{opacity:.18;filter:grayscale(1)}
@@ -261,7 +262,7 @@ var APPS = [
   })();
   APPS.filter(function(a){return a.cat==='daily'}).forEach(function(a,n){var x=app(a);x.style.setProperty('--i',n+4);$('dock').appendChild(x)});
   var picked='all';
-  [['all','All'],['games','Games'],['personal','Tools'],['field-guide','Field guide'],['info','Information']].forEach(function(c){
+  [['all','All'],['games','Games'],['personal','Tools'],['field-guide','Guide'],['info','Info']].forEach(function(c){
     var b=el('button','chip',c[1]);b.type='button';b.dataset.cat=c[0];b.setAttribute('aria-pressed',c[0]==='all');
     b.addEventListener('click',function(){
       picked=(picked===c[0])?'all':c[0];
