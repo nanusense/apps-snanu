@@ -241,7 +241,8 @@ var APPS = [
     if(a.cover){var s=el('img','shot');s.src=a.cover;s.alt='';sheet.appendChild(s)}
     var body=el('div','sheet-body'),head=el('div','sheet-head'),t=el('div');
     var h=el('h3',null,a.name);h.id='sheetName';
-    t.appendChild(h);t.appendChild(el('p','meta',(a.catName==='Daily games'?'Daily game':a.catName)+'  |  Launched '+a.dateText));
+    t.appendChild(h);t.appendChild(el('p','meta','App #'+a.num+'  |  '+(a.catName==='Daily games'?'Daily game':a.catName)));
+    t.appendChild(el('p','meta','Launched '+a.dateText));
     head.appendChild(icon(a));head.appendChild(t);
     body.appendChild(head);body.appendChild(el('p','desc',a.desc));
     var acts=el('div','actions'),close=el('button','btn','Close');close.type='button';
